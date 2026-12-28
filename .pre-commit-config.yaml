@@ -92,9 +92,9 @@ repos:
       - id: mdformat
         args: ["--number"]
         additional_dependencies:
-          - mdformat-gfm
-          - mdformat-tables
-          - mdformat_frontmatter
+          - mdformat-gfm==0.4.1
+          - mdformat-tables==0.4.1
+          - mdformat-frontmatter==2.0.8
           # - mdformat-toc
           # - mdformat-black
 
