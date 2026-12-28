@@ -27,7 +27,7 @@ tensorflow
 pynvml
 
 # --------- data --------- #
-numpy
+numpy<2
 Pillow
 opencv-python-headless
 albumentations
