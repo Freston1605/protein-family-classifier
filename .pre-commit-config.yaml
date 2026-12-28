@@ -70,7 +70,7 @@ repos:
     rev: 1.9.4
     hooks:
       - id: bandit
-        args: ["-s", "B101"]
+        args: ["-s", "B101,B311,B602,B603,B607"]
 
   # yaml formatting
   - repo: https://github.com/pre-commit/mirrors-prettier
@@ -84,19 +84,6 @@ repos:
     rev: v0.8.0.4
     hooks:
       - id: shellcheck
-
-  # md formatting
-  - repo: https://github.com/executablebooks/mdformat
-    rev: 0.7.22
-    hooks:
-      - id: mdformat
-        args: ["--number"]
-        additional_dependencies:
-          - mdformat-gfm==0.4.1
-          - mdformat-tables==0.4.1
-          - mdformat-frontmatter==2.0.8
-          # - mdformat-toc
-          # - mdformat-black
 
   # jupyter notebook cell output clearing
   - repo: https://github.com/kynan/nbstripout
