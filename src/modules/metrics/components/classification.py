@@ -1,8 +1,9 @@
 from typing import Optional
 
 import torch
-from pytorch_lightning.utilities import FLOAT32_EPSILON
 from torchmetrics import Metric
+
+FLOAT32_EPSILON = torch.finfo(torch.float32).eps
 
 
 class Accuracy(Metric):
