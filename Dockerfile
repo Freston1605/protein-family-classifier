@@ -8,7 +8,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 # --------------------------------- packages -------------------------------- #
 
 SHELL ["/bin/bash", "-c"]
-ARG PYTHON_VERSION="3.10"
+ARG PYTHON_VERSION="3.11"
 ARG PYTHON_MAJOR="3"
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
