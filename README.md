@@ -1057,7 +1057,7 @@ export PROGRESS_NO_TRUNC=1
 docker build --tag <project-name> \
     --build-arg OS_VERSION="22.04" \
     --build-arg CUDA_VERSION="11.7.0" \
-    --build-arg PYTHON_VERSION="3.10" \
+    --build-arg PYTHON_VERSION="3.11" \
     --build-arg USER_ID=$(id -u) \
     --build-arg GROUP_ID=$(id -g) \
     --build-arg NAME="<your-name>" \
