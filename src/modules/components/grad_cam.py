@@ -4,6 +4,7 @@ import matplotlib.pyplot as plt
 import torch
 from pytorch_grad_cam import GradCAMPlusPlus
 from pytorch_grad_cam.utils.image import show_cam_on_image
+from pytorch_grad_cam.utils.model_targets import ClassifierOutputTarget
 from torch.utils.data import DataLoader
 
 
@@ -16,28 +17,37 @@ def check_grad_cam(
     reshape_transform: Optional[Callable] = None,
     use_cuda: bool = False,
 ) -> Tuple[Any, ...]:
-    grad_cam = GradCAMPlusPlus(
-        model=model,
-        target_layer=target_layer,
-        use_cuda=use_cuda,
-        reshape_transform=reshape_transform,
-    )
-
     batch = next(iter(dataloader))
     images, labels = batch["image"], batch["label"]
-    grad_cam.batch_size = len(images)
-    logits = model.forward(images)
-    if dataloader_idx:
-        logits = logits[dataloader_idx]
-    logits = logits.squeeze(1)
-    pred = logits.sigmoid().detach().cpu().numpy() * 100
-    labels = labels.cpu().numpy()
 
-    grayscale_cam = grad_cam(
-        input_tensor=images,
-        target_category=target_category,
-        eigen_smooth=True,
-    )
+    targets: Optional[List[Any]] = None
+    if target_category is not None:
+        categories = (
+            list(target_category)
+            if isinstance(target_category, (list, tuple))
+            else [target_category] * len(images)
+        )
+        targets = [
+            ClassifierOutputTarget(int(category)) for category in categories
+        ]
+
+    with GradCAMPlusPlus(
+        model=model,
+        target_layers=target_layer,
+        reshape_transform=reshape_transform,
+    ) as grad_cam:
+        logits = model.forward(images)
+        if dataloader_idx:
+            logits = logits[dataloader_idx]
+        logits = logits.squeeze(1)
+        pred = logits.sigmoid().detach().cpu().numpy() * 100
+        labels = labels.cpu().numpy()
+
+        grayscale_cam = grad_cam(
+            input_tensor=images,
+            targets=targets,
+            eigen_smooth=True,
+        )
     images = images.detach().cpu().numpy().transpose(0, 2, 3, 1)
     images -= images.min()
     images /= images.max()

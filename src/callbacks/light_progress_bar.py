@@ -5,7 +5,7 @@ import os
 import time
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-from pytorch_lightning.callbacks import ProgressBarBase
+from pytorch_lightning.callbacks import ProgressBar
 
 
 def n_lines(text: str) -> int:
@@ -276,7 +276,7 @@ class TimeEstimator:
         return f"[{elapsed}>{eta}]"
 
 
-class LightProgressBar(ProgressBarBase):
+class LightProgressBar(ProgressBar):
     def __init__(self) -> None:
         super().__init__()
         self.last_epoch = 0
@@ -337,9 +337,7 @@ class LightProgressBar(ProgressBarBase):
 
     def on_train_batch_end(self, *args: Any, **kwargs: Any) -> None:
         super().on_train_batch_end(*args, **kwargs)
-        self.step(
-            "train", self.train_batch_idx, self.total_train_batches, *args
-        )
+        self.step("train", int(args[4]), int(self.total_train_batches), *args)
 
     def on_validation_epoch_start(self, *args: Any, **kwargs: Any) -> None:
         self.timer.reset()
@@ -368,4 +366,4 @@ class LightProgressBar(ProgressBarBase):
 
     def on_validation_batch_end(self, *args: Any, **kwargs: Any) -> None:
         super().on_validation_batch_end(*args, **kwargs)
-        self.step("val", self.val_batch_idx, self.total_val_batches, *args)
+        self.step("val", int(args[4]), int(self.total_val_batches), *args)
